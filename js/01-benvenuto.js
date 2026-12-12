@@ -8,9 +8,14 @@ const orarioApertura = '9:30';
 /*
   STEPS
   1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
+  2 - Aggiorno il titolo della pagina con nomeNegozio
+  3 - Scrivo il testo con l'orario in grassetto nel paragrafo
 */
 
 // # Il tuo codice
+const titoloEl = document.getElementById('titolo');
+const orarioEl = document.getElementById('orario');
+
+titoloEl.innerText = nomeNegozio;
+orarioEl.innerHTML = `Oggi apriamo alle <strong>${orarioApertura}</strong>`;
 

@@ -13,9 +13,26 @@ const menuPizzeria = [
 /*
   STEPS
   1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
+  2 - Stampo all'avvio tutte le pizze del menu con prezzo a due decimali
+  3 - Al click sul pulsante filtro le pizze sotto i 7 € e ristampo la lista
 */
 
 // # Il tuo codice
+const listaMenuEl = document.getElementById('menu');
+const btnFiltra = document.getElementById('btn-filtra');
+
+function stampaMenu(pizze) {
+  let html = '';
+  pizze.forEach((pizza) => {
+    html += `<li>${pizza.nome} <span class="prezzo">${pizza.prezzo.toFixed(2)} €</span></li>`;
+  });
+  listaMenuEl.innerHTML = html;
+}
+
+stampaMenu(menuPizzeria);
+
+btnFiltra.addEventListener('click', () => {
+  const pizzeEconomiche = menuPizzeria.filter((pizza) => pizza.prezzo < 7);
+  stampaMenu(pizzeEconomiche);
+});
 
